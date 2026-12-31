@@ -8,4 +8,5 @@ WORKDIR /app
 COPY . .
 RUN composer install --no-dev --optimize-autoloader
 RUN npm ci && npm run build
+RUN setcap -r /usr/local/bin/frankenphp
 CMD php artisan migrate --force && php artisan config:cache && frankenphp php-server --root public/ --listen :${PORT:-10000}
